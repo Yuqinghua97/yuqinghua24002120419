@@ -322,6 +322,115 @@
     .prompt-box p:last-child {
       margin-bottom: 0;
     }
+    /* ===== 综合实践站模块 ===== */
+    .showcase {
+      padding: 0 0 76px;
+    }
+    .showcase-board {
+      position: relative;
+      padding: 32px;
+      overflow: hidden;
+      color: #f3eee6;
+      background:
+        radial-gradient(90% 70% at 88% 0%, rgba(201, 169, 110, 0.18), transparent 60%),
+        linear-gradient(160deg, #221d17 0%, #14120f 60%, #0e0c0a 100%);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+    }
+    .showcase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+    .showcase-kicker {
+      margin: 0 0 10px;
+      color: #c9a96e;
+      font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+    .showcase-title {
+      margin: 0 0 10px;
+      color: #f3eee6;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 500;
+    }
+    .showcase-desc {
+      max-width: 560px;
+      margin: 0;
+      color: #9c9488;
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+    .showcase-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .showcase-tags span {
+      padding: 4px 11px;
+      color: #c9a96e;
+      background: rgba(201, 169, 110, 0.08);
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      border-radius: 999px;
+      font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+    .showcase-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .showcase-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      color: #1a1712;
+      background: #c9a96e;
+      border: 1px solid #c9a96e;
+      border-radius: 4px;
+      font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .showcase-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+    .showcase-btn--ghost {
+      color: #c9a96e;
+      background: transparent;
+    }
+    .showcase-frame-wrap {
+      margin-top: 4px;
+      overflow: hidden;
+      background: #0c0b0a;
+      border: 1px solid rgba(201, 169, 110, 0.25);
+      border-radius: 8px;
+    }
+    .showcase-frame {
+      display: block;
+      width: 100%;
+      height: 660px;
+      border: 0;
+      background: #0c0b0a;
+    }
+    .showcase-hint {
+      margin: 12px 0 0;
+      color: rgba(156, 148, 136, 0.85);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+    }
     footer {
       padding: 22px 0 30px;
       color: var(--muted);
@@ -364,6 +473,12 @@
       .section-heading p {
         margin-top: 8px;
       }
+      .showcase-board {
+        padding: 22px 16px;
+      }
+      .showcase-frame {
+        height: 520px;
+      }
     }
   </style>
 </head>
@@ -375,6 +490,7 @@
     </a>
     <nav aria-label="页面导航">
       <a href="#catalog">课堂目录</a>
+      <a href="#showcase">综合实践</a>
       <a href="#prompt">提示词</a>
     </nav>
   </header>
@@ -396,7 +512,7 @@
     <section class="page-shell catalog" id="catalog">
       <div class="section-heading">
         <h2>课堂目录</h2>
-        <p>共收录 11 个页面 / 持续更新中</p>
+        <p>共收录 12 个页面 / 持续更新中</p>
       </div>
       <div class="module-grid">
         <article class="module">
@@ -487,6 +603,42 @@
           </div>
           <a class="module-link" href="./24002120419+于清华/index.html">打开副本页面</a>
         </article>
+        <article class="module">
+          <div>
+            <span class="module-icon" aria-hidden="true">◎</span>
+            <h3>综合实践站</h3>
+            <p>图标库、Swiper 轮播、移动端手势、双指缩放、摇一摇传感器与 AI 应用测试的整合站点。</p>
+          </div>
+          <a class="module-link" href="../../../../index.html">打开项目首页</a>
+        </article>
+      </div>
+    </section>
+    <section class="page-shell showcase" id="showcase">
+      <div class="showcase-board">
+        <div class="showcase-head">
+          <div>
+            <p class="showcase-kicker">MODULE 08 · ICON ARCHIVE</p>
+            <h2 class="showcase-title">图标艺术档案 · 综合实践站</h2>
+            <p class="showcase-desc">把本学期的图标库、Swiper 轮播、移动端手势、双指缩放、摇一摇传感器与 AI 应用测试统一整合成一个完整站点，共 7 个模块。</p>
+            <div class="showcase-tags">
+              <span>Font Awesome</span>
+              <span>Lucide</span>
+              <span>Swiper 轮播</span>
+              <span>触摸手势</span>
+              <span>双指缩放</span>
+              <span>摇一摇</span>
+              <span>AI 应用</span>
+            </div>
+          </div>
+          <div class="showcase-actions">
+            <a class="showcase-btn" href="../../../../index.html" target="_blank" rel="noopener">打开项目首页</a>
+            <a class="showcase-btn showcase-btn--ghost" href="../../../../mobile-sensor.html" target="_blank" rel="noopener">摇一摇示例</a>
+          </div>
+        </div>
+        <div class="showcase-frame-wrap">
+          <iframe class="showcase-frame" src="../../../../index.html" title="图标艺术档案 · 综合实践站首页预览" loading="lazy"></iframe>
+        </div>
+        <p class="showcase-hint">上方为项目首页的实时预览，可直接在预览框内滚动浏览；如果预览没有正常显示，请点击「打开项目首页」在新窗口查看。</p>
       </div>
     </section>
     <section class="page-shell flex-lab" id="flex-review">

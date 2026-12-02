@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!--
+  功能名称: 诗词图集 · 上图下文（数据来自本地 3008 端口的 db.json）
+  作者: 于清华
+  建立时间: 2026-11-13
+  使用大模型: DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诗中画 · 上图下文诗词图集</title>
+<style>
+  :root{
+    --yqh_paper:#f6f2e9;
+    --yqh_card:#fffdf8;
+    --yqh_ink:#23201c;
+    --yqh_ink-2:#5b544a;
+    --yqh_muted:#948b7d;
+    --yqh_vermilion:#b23a2f;
+    --yqh_rule:#e3dccd;
+    --yqh_shadow:0 10px 28px rgba(49,38,22,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #fffdf7 0%, rgba(255,253,247,0) 70%),
+      var(--yqh_paper);
+    color:var(--yqh_ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.9;
+    min-height:100vh;
+  }
+
+  .yqh_page{max-width:1080px;margin:0 auto;padding:64px 28px 80px}
+
+  /* 卷首 */
+  .yqh_head{text-align:center;margin-bottom:52px}
+  .yqh_eyebrow{
+    font-size:12px;letter-spacing:4px;color:var(--yqh_muted);
+    text-transform:uppercase;margin-bottom:16px;
+  }
+  .yqh_head h1{
+    font-family:"Songti SC","STSong",SimSun,serif;
+    font-size:42px;font-weight:600;letter-spacing:8px;color:var(--yqh_ink);
+  }
+  .yqh_head h1 em{font-style:normal;color:var(--yqh_vermilion)}
+  .yqh_head p{margin-top:14px;font-size:14px;color:var(--yqh_ink-2);letter-spacing:1px}
+  .yqh_count{
+    display:inline-block;margin-top:18px;padding:4px 16px;border-radius:999px;
+    border:1px solid var(--yqh_rule);background:#fffdf8;
+    font-size:12.5px;color:var(--yqh_muted);letter-spacing:1px;
+  }
+  .yqh_count b{color:var(--yqh_vermilion);font-weight:600}
+
+  /* 上图下文卡片网格 */
+  .yqh_grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:30px;
+  }
+  .yqh_card{
+    background:var(--yqh_card);border:1px solid var(--yqh_rule);
+    border-radius:4px;overflow:hidden;box-shadow:var(--yqh_shadow);
+    transition:transform .28s ease,box-shadow .28s ease;
+  }
+  .yqh_card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(49,38,22,.14)}
+
+  /* 上：图 */
+  .yqh_cover{position:relative;overflow:hidden;background:#ece6d9}
+  .yqh_cover img{
+    display:block;width:100%;aspect-ratio:4/3;object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .yqh_card:hover .yqh_cover img{transform:scale(1.045)}
+  .yqh_index{
+    position:absolute;left:0;top:0;padding:6px 14px;
+    background:rgba(35,32,28,.72);color:#f6f2e9;
+    font-size:12px;letter-spacing:2px;font-family:Consolas,monospace;
+  }
+
+  /* 下：文 */
+  .yqh_body{padding:24px 26px 28px}
+  .yqh_title{
+    font-family:"Songti SC","STSong",SimSun,serif;
+    font-size:22px;font-weight:600;letter-spacing:2px;color:var(--yqh_ink);
+    padding-bottom:12px;margin-bottom:14px;position:relative;
+  }
+  .yqh_title::after{
+    content:"";position:absolute;left:0;bottom:0;width:34px;height:2px;
+    background:var(--yqh_vermilion);
+  }
+  .yqh_content{
+    font-family:"Songti SC","STSong",SimSun,serif;
+    font-size:16px;line-height:2.15;color:var(--yqh_ink-2);
+    letter-spacing:1px;text-align:justify;
+  }
+
+  /* 加载骨架 */
+  .yqh_skeleton{
+    border:1px solid var(--yqh_rule);border-radius:4px;overflow:hidden;background:var(--yqh_card);
+  }
+  .yqh_skeleton .yqh_sk-img{aspect-ratio:4/3;background:linear-gradient(100deg,#eee8db 30%,#f7f2e7 50%,#eee8db 70%);background-size:200% 100%;animation:yqh_shimmer 1.3s infinite linear}
+  .yqh_skeleton .yqh_sk-line{height:12px;margin:18px 26px;border-radius:3px;background:#eee8db}
+  .yqh_skeleton .yqh_sk-line.yqh_sk-short{width:45%;margin-top:0}
+  @keyframes yqh_shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+  /* 状态提示 */
+  .yqh_state{
+    display:none;margin:8px auto 0;max-width:640px;text-align:center;
+    padding:22px 26px;border:1px dashed #d9b3ad;border-radius:6px;
+    background:#fff8f6;color:#8c3a30;font-size:14px;line-height:2;
+  }
+  .yqh_state code{
+    font-family:Consolas,monospace;font-size:13px;background:#fdeeea;
+    color:#b23a2f;padding:1px 7px;border-radius:4px;
+  }
+
+  .yqh_foot{
+    margin-top:64px;padding-top:20px;border-top:1px solid var(--yqh_rule);
+    text-align:center;font-size:12.5px;color:var(--yqh_muted);letter-spacing:1px;
+  }
+
+  @media(max-width:720px){
+    .yqh_page{padding:40px 18px 56px}
+    .yqh_grid{grid-template-columns:1fr;gap:22px}
+    .yqh_head h1{font-size:30px;letter-spacing:4px}
+  }
+</style>
+</head>
+<body>
+<div class="yqh_page">
+
+  <header class="yqh_head">
+    <div class="yqh_eyebrow">Poems · 上图下文</div>
+    <h1>诗<em>中</em>画</h1>
+    <p>图为景，诗为心 —— 四首古诗，四幅画境</p>
+    <div class="yqh_count" id="yqh_count">共 <b id="yqh_total">—</b> 首 · 数据源 db/db.json</div>
+  </header>
+
+  <main class="yqh_grid" id="yqh_grid" aria-live="polite"></main>
+  <div class="yqh_state" id="yqh_state"></div>
+
+  <footer class="yqh_foot">
+    于清华 · 24002120419 · 高级网页设计 · 诗词图集
+  </footer>
+
+</div>
+
+<script>
+  // 与 db/server.js 中的 yqh_port 保持一致：接口一律通过该端口访问
+  const yqh_API_BASE = 'http://localhost:3008';
+
+  // 请求 db/server.js 提供的 /api/poems（端口 3008），拿到 poems 数组后交给渲染函数
+  async function yqh_fetchPoems() {
+    const yqh_res = await fetch(yqh_API_BASE + '/api/poems');
+    if (!yqh_res.ok) throw new Error('接口返回 ' + yqh_res.status);
+    const yqh_data = await yqh_res.json();
+    return Array.isArray(yqh_data.poems) ? yqh_data.poems : [];
+  }
+
+  // 把一条诗词数据渲染成"上图下文"卡片：图在上，标题与正文在下
+  function yqh_buildCard(yqh_poem, yqh_index) {
+    const yqh_card = document.createElement('article');
+    yqh_card.className = 'yqh_card';
+
+    const yqh_cover = document.createElement('div');
+    yqh_cover.className = 'yqh_cover';
+
+    const yqh_img = document.createElement('img');
+    const yqh_raw = yqh_poem.pic || yqh_poem.image || '';
+    // 远程图片统一走本地 /api/image 代理，避免防盗链或跨域拦截；代理失败则回退直连
+    yqh_img.src = /^https?:\/\//i.test(yqh_raw) ? yqh_API_BASE + '/api/image?url=' + encodeURIComponent(yqh_raw) : yqh_raw;
+    yqh_img.onerror = function () {
+      if (yqh_img.src !== yqh_raw) yqh_img.src = yqh_raw;
+    };
+    yqh_img.alt = yqh_poem.title || '诗词配图';
+    yqh_img.loading = 'lazy';
+
+    const yqh_no = document.createElement('span');
+    yqh_no.className = 'yqh_index';
+    yqh_no.textContent = String(yqh_index + 1).padStart(2, '0');
+
+    yqh_cover.appendChild(yqh_img);
+    yqh_cover.appendChild(yqh_no);
+
+    const yqh_body = document.createElement('div');
+    yqh_body.className = 'yqh_body';
+
+    const yqh_title = document.createElement('h2');
+    yqh_title.className = 'yqh_title';
+    yqh_title.textContent = yqh_poem.title || '无题';
+
+    const yqh_text = document.createElement('p');
+    yqh_text.className = 'yqh_content';
+    yqh_text.textContent = yqh_poem.content || '';
+
+    yqh_body.appendChild(yqh_title);
+    yqh_body.appendChild(yqh_text);
+
+    yqh_card.appendChild(yqh_cover);
+    yqh_card.appendChild(yqh_body);
+    return yqh_card;
+  }
+
+  // 一次性把所有诗词卡片插入网格，并更新顶部总数
+  function yqh_renderPoems(yqh_poems) {
+    const yqh_grid = document.getElementById('yqh_grid');
+    yqh_grid.innerHTML = '';
+    yqh_poems.forEach(function (yqh_poem, yqh_i) {
+      yqh_grid.appendChild(yqh_buildCard(yqh_poem, yqh_i));
+    });
+    document.getElementById('yqh_total').textContent = yqh_poems.length;
+  }
+
+  // 显示加载骨架屏，等数据回来前占位，避免页面空白闪烁
+  function yqh_showSkeleton(yqh_num) {
+    const yqh_grid = document.getElementById('yqh_grid');
+    yqh_grid.innerHTML = '';
+    for (let yqh_i = 0; yqh_i < yqh_num; yqh_i++) {
+      const yqh_sk = document.createElement('div');
+      yqh_sk.className = 'yqh_skeleton';
+      yqh_sk.innerHTML = '<div class="yqh_sk-img"></div><div class="yqh_sk-line yqh_sk-short"></div><div class="yqh_sk-line"></div><div class="yqh_sk-line"></div>';
+      yqh_grid.appendChild(yqh_sk);
+    }
+  }
+
+  // 数据加载失败时给出可执行的排查提示（是否启动 server.js、端口是否 3008）
+  function yqh_showError(yqh_msg) {
+    const yqh_state = document.getElementById('yqh_state');
+    yqh_state.style.display = 'block';
+    yqh_state.innerHTML = '数据加载失败：' + yqh_msg +
+      '<br>请先在 <code>db</code> 目录启动服务：<code>node server.js</code>' +
+      '<br>再访问 <code>http://localhost:3008/poem-gallery.html</code>';
+  }
+
+  // 页面入口：先铺骨架，再拉数据；成功渲染，失败给出提示
+  async function yqh_init() {
+    yqh_showSkeleton(4);
+    try {
+      const yqh_poems = await yqh_fetchPoems();
+      yqh_renderPoems(yqh_poems);
+    } catch (yqh_err) {
+      document.getElementById('yqh_grid').innerHTML = '';
+      yqh_showError(yqh_err.message);
+    }
+  }
+
+  yqh_init();
+</script>
+</body>
+</html>
