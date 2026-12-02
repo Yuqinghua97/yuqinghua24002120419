@@ -1,0 +1,126 @@
+/*
+  姓名：于清华 | 学号：24002120419 | 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  图像识别页面样式：上传预览、识别结果
+*/
+.yqh_vision_panel,
+.yqh_vision_result {
+  margin-top: 30px;
+  border: 1px solid var(--yqh_line);
+  background: rgba(28, 28, 31, 0.72);
+  animation: yqh_fade_up 0.9s 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.yqh_vision_form {
+  padding: 18px 20px 6px;
+}
+
+.yqh_drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  border: 1px dashed rgba(200, 168, 107, 0.4);
+  background: rgba(16, 16, 18, 0.6);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.yqh_drop:hover,
+.yqh_drop.yqh_drop_active {
+  border-color: var(--yqh_gold);
+  background: rgba(200, 168, 107, 0.06);
+}
+
+.yqh_drop_placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 30px;
+  text-align: center;
+}
+
+.yqh_drop_icon {
+  font-size: 30px;
+  font-weight: 300;
+  color: var(--yqh_gold);
+  line-height: 1;
+}
+
+.yqh_drop_text {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--yqh_ivory_dim);
+}
+
+.yqh_drop_sub {
+  font-size: 11px;
+  color: var(--yqh_ivory_faint);
+}
+
+.yqh_preview {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.yqh_vision_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0 10px;
+}
+
+.yqh_vision_bar .yqh_send {
+  height: 40px;
+  min-width: 128px;
+}
+
+.yqh_vision_bar .yqh_send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.yqh_vision_panel .yqh_upload_status {
+  padding: 0 20px 16px;
+}
+
+.yqh_result_body {
+  padding: 20px;
+  min-height: 110px;
+}
+
+.yqh_result_empty {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--yqh_ivory_faint);
+}
+
+.yqh_result_text {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--yqh_ivory);
+  white-space: pre-wrap;
+}
+
+.yqh_result_info {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--yqh_line);
+  font-size: 11px;
+  color: var(--yqh_ivory_faint);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 640px) {
+  .yqh_drop {
+    min-height: 200px;
+  }
+
+  .yqh_vision_form {
+    padding: 14px 14px 4px;
+  }
+}

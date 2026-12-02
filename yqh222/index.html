@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="京选 · 京东自营严选好物，高级网页设计课程作业站点。">
+  <meta name="theme-color" content="#222427">
+  <title>京选 · 京东自营严选好物</title>
+  <link rel="stylesheet" href="assets/css/yqh_style.css">
+</head>
+<body>
+  <div id="yqh_toast" class="yqh_toast" role="status" aria-live="polite"></div>
+
+  <header class="yqh_header">
+    <div class="yqh_header-inner">
+      <a class="yqh_brand" href="index.html" aria-label="京选首页">
+        <span class="yqh_brand-mark">京</span>
+        <span class="yqh_brand-text">京选<em>JINGXUAN SELECT</em></span>
+      </a>
+      <nav class="yqh_nav" aria-label="主导航">
+        <a class="yqh_nav-link yqh_is-active" href="index.html" aria-current="page">首页</a>
+        <a class="yqh_nav-link" href="orders.html">订单中心</a>
+      </nav>
+      <p class="yqh_header-note">高级网页设计 · 课程作业</p>
+    </div>
+  </header>
+
+  <main class="yqh_main">
+    <div class="yqh_container">
+      <section class="yqh_hero">
+        <p class="yqh_hero-eyebrow">JD SELECTED · 2026 冬季精选</p>
+        <h1 class="yqh_hero-title">把日常，<br><em>过成讲究。</em></h1>
+        <p class="yqh_hero-desc">八件京东自营严选好物，来自 Supabase 实时数据。少一点选择，多一点确定。</p>
+
+        <form class="yqh_search" id="yqh_search-form" role="search">
+          <input id="yqh_search-input" type="search" placeholder="搜索商品或品牌，如：华为、耳机" aria-label="搜索商品">
+          <button class="yqh_btn yqh_btn-wine" type="submit">搜索</button>
+        </form>
+
+        <ul class="yqh_hero-stats">
+          <li><strong>08</strong><span>严选商品</span></li>
+          <li><strong>03</strong><span>数据表</span></li>
+          <li><strong>RLS</strong><span>匿名只读</span></li>
+        </ul>
+      </section>
+
+      <section class="yqh_catalog" aria-label="商品列表">
+        <div class="yqh_catalog-head">
+          <div>
+            <h2 class="yqh_section-title">全部好物</h2>
+            <p class="yqh_section-sub" id="yqh_result-text">正在加载商品…</p>
+          </div>
+          <label class="yqh_sort">
+            <span>排序</span>
+            <select id="yqh_sort-select" aria-label="商品排序">
+              <option value="sales.desc">综合销量</option>
+              <option value="price.asc">价格从低到高</option>
+              <option value="price.desc">价格从高到低</option>
+              <option value="rating.desc">用户好评</option>
+              <option value="created_at.desc">最新上架</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="yqh_chips" id="yqh_category-chips" role="group" aria-label="商品分类">
+          <button class="yqh_chip yqh_is-active" type="button" data-category="">全部</button>
+          <button class="yqh_chip" type="button" data-category="手机数码">手机数码</button>
+          <button class="yqh_chip" type="button" data-category="电脑办公">电脑办公</button>
+          <button class="yqh_chip" type="button" data-category="影音娱乐">影音娱乐</button>
+          <button class="yqh_chip" type="button" data-category="家用电器">家用电器</button>
+          <button class="yqh_chip" type="button" data-category="电脑外设">电脑外设</button>
+          <button class="yqh_chip" type="button" data-category="家居生活">家居生活</button>
+        </div>
+
+        <div class="yqh_grid" id="yqh_product-grid" aria-live="polite"></div>
+        <nav class="yqh_pager" id="yqh_pager" aria-label="分页"></nav>
+      </section>
+    </div>
+  </main>
+
+  <footer class="yqh_footer">
+    <div class="yqh_container yqh_footer-inner">
+      <div>
+        <p class="yqh_footer-brand">京选 · JINGXUAN SELECT</p>
+        <p class="yqh_footer-note">数据来自 Supabase（products / orders / reviews），仅用于课程演示。</p>
+      </div>
+      <div class="yqh_footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="orders.html">订单中心</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/yqh_common.js"></script>
+  <script src="assets/js/yqh_index.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- 姓名：于清华 | 学号：24002120419 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>连接数据库 | 极简艺术画廊</title>
+  <link rel="stylesheet" href="./css/yqh_database.css">
+</head>
+<body class="yqh_body">
+  <div class="yqh_grain" aria-hidden="true"></div>
+
+  <div class="yqh_page">
+    <header class="yqh_header">
+      <div class="yqh_brand">
+        <span class="yqh_brand_mark">YQH</span>
+        <span class="yqh_brand_text">Minimal Gallery</span>
+      </div>
+      <a class="yqh_back" href="./index.html">← 返回首页</a>
+    </header>
+
+    <main class="yqh_main">
+      <section class="yqh_intro">
+        <p class="yqh_eyebrow">Database</p>
+        <h1 class="yqh_title">连接<em class="yqh_title_em">数据库</em></h1>
+        <p class="yqh_desc">输入 MySQL 用户名与密码，验证数据库连通性。<br>凭据仅用于本次连接，不会保存。</p>
+
+        <ul class="yqh_points">
+          <li><span>01</span>MySQL</li>
+          <li><span>02</span>默认端口 3306</li>
+          <li><span>03</span>结果实时反馈</li>
+        </ul>
+      </section>
+
+      <section class="yqh_panel">
+        <h2 class="yqh_panel_title">数据库凭据</h2>
+
+        <form class="yqh_form" id="yqh_db_form" novalidate>
+          <div class="yqh_field">
+            <label class="yqh_label" for="yqh_db_user">用户名</label>
+            <input
+              class="yqh_input"
+              id="yqh_db_user"
+              name="user"
+              type="text"
+              value="root"
+              autocomplete="username"
+              placeholder="请输入数据库用户名">
+          </div>
+
+          <div class="yqh_field">
+            <label class="yqh_label" for="yqh_db_password">密码</label>
+            <input
+              class="yqh_input"
+              id="yqh_db_password"
+              name="password"
+              type="password"
+              value="Root@123456"
+              autocomplete="current-password"
+              placeholder="请输入数据库密码">
+          </div>
+
+          <button class="yqh_btn" id="yqh_db_submit" type="submit">连接数据库</button>
+        </form>
+
+        <div class="yqh_msg" id="yqh_db_msg" role="status" aria-live="polite"></div>
+
+        <dl class="yqh_result" id="yqh_db_result" hidden>
+          <div class="yqh_result_row">
+            <dt>主机</dt>
+            <dd id="yqh_db_host">-</dd>
+          </div>
+          <div class="yqh_result_row">
+            <dt>用户</dt>
+            <dd id="yqh_db_user_out">-</dd>
+          </div>
+          <div class="yqh_result_row">
+            <dt>版本</dt>
+            <dd id="yqh_db_version">-</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="yqh_footer">
+      <span>于清华</span>
+      <span>24002120419</span>
+    </footer>
+  </div>
+
+  <script src="./js/yqh_database.js"></script>
+</body>
+</html>

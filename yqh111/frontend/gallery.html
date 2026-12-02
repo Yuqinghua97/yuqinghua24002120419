@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- 姓名：于清华 | 学号：24002120419 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图文列表 | 极简艺术画廊</title>
+  <link rel="stylesheet" href="./css/yqh_gallery.css">
+</head>
+<body class="yqh_body">
+  <div class="yqh_grain" aria-hidden="true"></div>
+
+  <div class="yqh_page">
+    <header class="yqh_header">
+      <div class="yqh_brand">
+        <span class="yqh_brand_mark">YQH</span>
+        <span class="yqh_brand_text">Minimal Gallery</span>
+      </div>
+      <a class="yqh_back" href="./index.html">← 返回首页</a>
+    </header>
+
+    <main class="yqh_main">
+      <section class="yqh_hero">
+        <p class="yqh_eyebrow">Gallery</p>
+        <h1 class="yqh_title">作品<em class="yqh_title_em">图录</em></h1>
+        <p class="yqh_desc">图文数据来自 MySQL 数据表 <code class="yqh_code">yqh_artwork</code>，图片由接口地址直接加载。</p>
+
+        <div class="yqh_api_box">
+          <span class="yqh_api_method">GET</span>
+          <a class="yqh_api_url" id="yqh_api_url" href="/api/artworks" target="_blank" rel="noopener">/api/artworks</a>
+          <span class="yqh_api_hint">在新窗口查看 JSON</span>
+        </div>
+      </section>
+
+      <section class="yqh_grid_section">
+        <div class="yqh_list_head">
+          <h2 class="yqh_list_title">图文列表</h2>
+          <span class="yqh_artwork_count" id="yqh_artwork_count">共 0 件</span>
+        </div>
+
+        <p class="yqh_state" id="yqh_artwork_state">正在加载作品…</p>
+        <div class="yqh_grid" id="yqh_artwork_grid"></div>
+      </section>
+    </main>
+
+    <footer class="yqh_footer">
+      <span>于清华</span>
+      <span>24002120419</span>
+    </footer>
+  </div>
+
+  <script src="./js/yqh_gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+/*
+  姓名：于清华 | 学号：24002120419 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  科技新闻列表页样式：石墨灰底 · 象牙白 · 深酒红 · 金属金
+*/
+:root {
+  --yqh_graphite: #19191b;
+  --yqh_ivory: #f2efe6;
+  --yqh_ivory_dim: rgba(242, 239, 230, 0.62);
+  --yqh_ivory_faint: rgba(242, 239, 230, 0.38);
+  --yqh_line: rgba(242, 239, 230, 0.12);
+  --yqh_wine_light: #a33546;
+  --yqh_gold: #c8a86b;
+  --yqh_gold_soft: rgba(200, 168, 107, 0.55);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+.yqh_body {
+  background:
+    radial-gradient(circle at 82% 8%, #26262a 0%, #19191b 48%, #121214 100%),
+    var(--yqh_graphite);
+  color: var(--yqh_ivory);
+  font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.yqh_grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+.yqh_page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 46px 56px 28px;
+}
+
+/* 顶部 */
+.yqh_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--yqh_line);
+}
+
+.yqh_brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.yqh_brand_mark {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--yqh_gold);
+  border: 1px solid var(--yqh_gold_soft);
+  padding: 6px 10px;
+}
+
+.yqh_brand_text {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--yqh_ivory_dim);
+}
+
+.yqh_back {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--yqh_ivory_dim);
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.yqh_back:hover,
+.yqh_back:focus-visible {
+  color: var(--yqh_gold);
+  transform: translateX(-4px);
+  outline: none;
+}
+
+/* 主体 */
+.yqh_main {
+  flex: 1;
+  padding: 46px 0 40px;
+}
+
+.yqh_hero > * {
+  opacity: 0;
+  animation: yqh_fade_up 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.yqh_hero > *:nth-child(1) { animation-delay: 0.05s; }
+.yqh_hero > *:nth-child(2) { animation-delay: 0.14s; }
+.yqh_hero > *:nth-child(3) { animation-delay: 0.24s; }
+.yqh_hero > *:nth-child(4) { animation-delay: 0.34s; }
+
+.yqh_eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--yqh_gold);
+}
+
+.yqh_eyebrow::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--yqh_gold_soft);
+}
+
+.yqh_title {
+  margin-top: 22px;
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-weight: 400;
+  font-size: clamp(44px, 5.4vw, 72px);
+  line-height: 1.08;
+}
+
+.yqh_title_em {
+  font-style: italic;
+  color: var(--yqh_gold);
+}
+
+.yqh_desc {
+  margin-top: 20px;
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--yqh_ivory_dim);
+}
+
+.yqh_code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  color: var(--yqh_gold);
+}
+
+/* 接口地址 */
+.yqh_api_box {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 12px 18px;
+  border: 1px solid var(--yqh_line);
+  background: rgba(34, 34, 37, 0.5);
+}
+
+.yqh_api_method {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--yqh_gold);
+  border: 1px solid var(--yqh_gold_soft);
+  padding: 3px 8px;
+}
+
+.yqh_api_url {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  color: var(--yqh_ivory);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.yqh_api_url:hover,
+.yqh_api_url:focus-visible {
+  color: var(--yqh_gold);
+  border-bottom-color: var(--yqh_gold_soft);
+  outline: none;
+}
+
+.yqh_api_hint {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--yqh_ivory_faint);
+}
+
+/* 列表 */
+.yqh_list_section {
+  margin-top: 54px;
+}
+
+.yqh_list_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 14px;
+}
+
+.yqh_list_title {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+}
+
+.yqh_news_count {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--yqh_ivory_faint);
+}
+
+.yqh_state {
+  padding: 32px 4px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--yqh_ivory_dim);
+  border-top: 1px solid var(--yqh_line);
+}
+
+.yqh_state_error {
+  color: #d9909a;
+}
+
+.yqh_state[hidden] {
+  display: none;
+}
+
+.yqh_news_list {
+  list-style: none;
+}
+
+.yqh_news_item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  gap: 22px;
+  padding: 28px 4px;
+  border-top: 1px solid var(--yqh_line);
+  transition: background 0.35s ease;
+  animation: yqh_fade_up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.yqh_news_item:hover {
+  background: rgba(242, 239, 230, 0.03);
+}
+
+.yqh_news_index {
+  padding-top: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--yqh_gold_soft);
+}
+
+.yqh_news_title {
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--yqh_ivory);
+  transition: color 0.3s ease;
+}
+
+.yqh_news_item:hover .yqh_news_title {
+  color: var(--yqh_gold);
+}
+
+.yqh_news_summary {
+  margin-top: 10px;
+  max-width: 760px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--yqh_ivory_dim);
+}
+
+.yqh_news_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--yqh_ivory_faint);
+}
+
+.yqh_news_meta span {
+  position: relative;
+}
+
+.yqh_news_meta span + span::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  background: var(--yqh_gold_soft);
+}
+
+.yqh_news_category {
+  align-self: start;
+  padding: 4px 10px;
+  border: 1px solid var(--yqh_gold_soft);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--yqh_gold);
+  white-space: nowrap;
+}
+
+/* 底部 */
+.yqh_footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid var(--yqh_line);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--yqh_ivory_faint);
+}
+
+@keyframes yqh_fade_up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .yqh_page {
+    padding: 30px 22px 22px;
+  }
+
+  .yqh_main {
+    padding: 32px 0;
+  }
+
+  .yqh_api_box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .yqh_api_url {
+    word-break: break-all;
+  }
+
+  .yqh_news_item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 2px;
+  }
+
+  .yqh_news_category {
+    grid-column: 2;
+    justify-self: start;
+    order: -1;
+  }
+
+  .yqh_news_title {
+    font-size: 19px;
+  }
+
+  .yqh_footer {
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .yqh_hero > * {
+    opacity: 1;
+  }
+}

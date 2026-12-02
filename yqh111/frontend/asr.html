@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- 姓名：于清华 | 学号：24002120419 | 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语音识别 | 极简艺术画廊</title>
+  <link rel="stylesheet" href="./css/yqh_ai.css">
+  <link rel="stylesheet" href="./css/yqh_vision.css">
+  <link rel="stylesheet" href="./css/yqh_asr.css">
+</head>
+<body class="yqh_body">
+  <div class="yqh_grain" aria-hidden="true"></div>
+
+  <div class="yqh_page">
+    <header class="yqh_header">
+      <div class="yqh_brand">
+        <span class="yqh_brand_mark">YQH</span>
+        <span class="yqh_brand_text">Minimal Gallery</span>
+      </div>
+      <a class="yqh_back" href="./index.html">← 返回首页</a>
+    </header>
+
+    <main class="yqh_main">
+      <section class="yqh_hero">
+        <p class="yqh_eyebrow">Speech To Text · ASR</p>
+        <h1 class="yqh_title">语音 <em class="yqh_title_em">识别</em></h1>
+        <p class="yqh_desc">上传一段语音，服务端转发到七牛 Qwen-Audio-3.0-ASR-Flash 模型，返回转写文字与音频时长。API Key 保存在 backend/.env，浏览器不接触密钥。</p>
+
+        <div class="yqh_api_box">
+          <span class="yqh_api_method">POST</span>
+          <span class="yqh_api_url">/api/asr/transcribe</span>
+          <span class="yqh_api_hint">form-data：audio · ≤20MB</span>
+        </div>
+      </section>
+
+      <section class="yqh_vision_panel">
+        <div class="yqh_panel_head">
+          <h2 class="yqh_chat_title">上传音频</h2>
+          <span class="yqh_chat_meta" id="yqh_asr_meta">支持 wav / mp3 / m4a / aac / ogg / flac</span>
+        </div>
+
+        <form class="yqh_vision_form" id="yqh_asr_form">
+          <input type="file" id="yqh_audio_input" accept=".wav,.mp3,.m4a,.aac,.ogg,.flac,audio/*" hidden>
+
+          <label class="yqh_drop" id="yqh_audio_drop" for="yqh_audio_input">
+            <div class="yqh_drop_placeholder" id="yqh_asr_placeholder">
+              <span class="yqh_drop_icon" aria-hidden="true">♪</span>
+              <span class="yqh_drop_text">点击选择音频文件</span>
+              <span class="yqh_drop_sub">建议使用 5 分钟以内、人声清晰的录音</span>
+            </div>
+            <div class="yqh_audio_preview" id="yqh_audio_preview" hidden>
+              <span class="yqh_audio_mark" aria-hidden="true">♪</span>
+              <audio class="yqh_audio_player" id="yqh_audio_player" controls preload="metadata"></audio>
+            </div>
+          </label>
+
+          <div class="yqh_vision_bar">
+            <span class="yqh_file_name" id="yqh_audio_name">未选择音频</span>
+            <button class="yqh_send" id="yqh_asr_btn" type="submit" disabled>开始识别</button>
+          </div>
+        </form>
+
+        <p class="yqh_upload_status" id="yqh_asr_status"></p>
+      </section>
+
+      <section class="yqh_vision_result">
+        <div class="yqh_panel_head">
+          <h2 class="yqh_chat_title">转写结果</h2>
+          <span class="yqh_chat_meta" id="yqh_asr_result_meta">等待音频</span>
+        </div>
+        <div class="yqh_result_body" id="yqh_asr_result">
+          <p class="yqh_result_empty">上传音频并点击“开始识别”，这里会显示转写出的文字。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="yqh_footer">
+      <span>于清华</span>
+      <span>24002120419</span>
+    </footer>
+  </div>
+
+  <script src="./js/yqh_asr.js"></script>
+</body>
+</html>

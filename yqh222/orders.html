@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="京选订单中心，查看订单状态与关联商品。">
+  <meta name="theme-color" content="#222427">
+  <title>订单中心 · 京选</title>
+  <link rel="stylesheet" href="assets/css/yqh_style.css">
+</head>
+<body>
+  <div id="yqh_toast" class="yqh_toast" role="status" aria-live="polite"></div>
+
+  <header class="yqh_header">
+    <div class="yqh_header-inner">
+      <a class="yqh_brand" href="index.html" aria-label="京选首页">
+        <span class="yqh_brand-mark">京</span>
+        <span class="yqh_brand-text">京选<em>JINGXUAN SELECT</em></span>
+      </a>
+      <nav class="yqh_nav" aria-label="主导航">
+        <a class="yqh_nav-link" href="index.html">首页</a>
+        <a class="yqh_nav-link yqh_is-active" href="orders.html" aria-current="page">订单中心</a>
+      </nav>
+      <p class="yqh_header-note">高级网页设计 · 课程作业</p>
+    </div>
+  </header>
+
+  <main class="yqh_main">
+    <div class="yqh_container">
+      <section class="yqh_page-head">
+        <h1 class="yqh_page-title">订单中心</h1>
+        <p class="yqh_page-desc">实时读取 Supabase orders 表，并关联 products 表展示商品信息。</p>
+      </section>
+
+      <section class="yqh_stats" id="yqh_order-stats" aria-label="订单统计">
+        <div class="yqh_stat"><strong>—</strong><span>订单总数</span></div>
+        <div class="yqh_stat"><strong>—</strong><span>累计成交额</span></div>
+        <div class="yqh_stat"><strong>—</strong><span>已完成订单</span></div>
+      </section>
+
+      <div class="yqh_tabs" id="yqh_order-tabs" role="group" aria-label="订单状态筛选">
+        <button class="yqh_tab yqh_is-active" type="button" data-status="">全部</button>
+        <button class="yqh_tab" type="button" data-status="待付款">待付款</button>
+        <button class="yqh_tab" type="button" data-status="待发货">待发货</button>
+        <button class="yqh_tab" type="button" data-status="待收货">待收货</button>
+        <button class="yqh_tab" type="button" data-status="已完成">已完成</button>
+        <button class="yqh_tab" type="button" data-status="已取消">已取消</button>
+      </div>
+
+      <div class="yqh_order-list" id="yqh_order-list" aria-live="polite">
+        <div class="yqh_state">正在加载订单…</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="yqh_footer">
+    <div class="yqh_container yqh_footer-inner">
+      <div>
+        <p class="yqh_footer-brand">京选 · JINGXUAN SELECT</p>
+        <p class="yqh_footer-note">数据来自 Supabase（products / orders / reviews），仅用于课程演示。</p>
+      </div>
+      <div class="yqh_footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="orders.html">订单中心</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/yqh_common.js"></script>
+  <script src="assets/js/yqh_orders.js"></script>
+</body>
+</html>

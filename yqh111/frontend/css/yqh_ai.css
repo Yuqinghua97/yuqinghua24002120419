@@ -1,0 +1,521 @@
+/*
+  姓名：于清华 | 学号：24002120419 | 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  AI 对话页样式：石墨灰底 · 象牙白 · 深酒红 · 金属金
+*/
+:root {
+  --yqh_graphite: #19191b;
+  --yqh_ivory: #f2efe6;
+  --yqh_ivory_dim: rgba(242, 239, 230, 0.62);
+  --yqh_ivory_faint: rgba(242, 239, 230, 0.38);
+  --yqh_line: rgba(242, 239, 230, 0.12);
+  --yqh_gold: #c8a86b;
+  --yqh_gold_soft: rgba(200, 168, 107, 0.55);
+  --yqh_wine: #5c1f27;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+.yqh_body {
+  background:
+    radial-gradient(circle at 74% 6%, #26262a 0%, #19191b 48%, #121214 100%),
+    var(--yqh_graphite);
+  color: var(--yqh_ivory);
+  font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.yqh_grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+.yqh_page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 44px 52px 26px;
+}
+
+/* 顶部 */
+.yqh_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--yqh_line);
+}
+
+.yqh_brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.yqh_brand_mark {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--yqh_gold);
+  border: 1px solid var(--yqh_gold_soft);
+  padding: 6px 10px;
+}
+
+.yqh_brand_text {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--yqh_ivory_dim);
+}
+
+.yqh_back {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--yqh_ivory_dim);
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.yqh_back:hover,
+.yqh_back:focus-visible {
+  color: var(--yqh_gold);
+  transform: translateX(-4px);
+  outline: none;
+}
+
+/* 主体 */
+.yqh_main {
+  flex: 1;
+  padding: 40px 0 30px;
+}
+
+.yqh_hero > * {
+  opacity: 0;
+  animation: yqh_fade_up 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.yqh_hero > *:nth-child(1) { animation-delay: 0.05s; }
+.yqh_hero > *:nth-child(2) { animation-delay: 0.14s; }
+.yqh_hero > *:nth-child(3) { animation-delay: 0.24s; }
+.yqh_hero > *:nth-child(4) { animation-delay: 0.34s; }
+
+.yqh_eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--yqh_gold);
+}
+
+.yqh_eyebrow::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--yqh_gold_soft);
+}
+
+.yqh_title {
+  margin-top: 18px;
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-weight: 400;
+  font-size: clamp(40px, 4.6vw, 60px);
+  line-height: 1.1;
+}
+
+.yqh_title_em {
+  font-style: italic;
+  color: var(--yqh_gold);
+}
+
+.yqh_desc {
+  margin-top: 16px;
+  max-width: 660px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--yqh_ivory_dim);
+}
+
+.yqh_api_box {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 10px 16px;
+  border: 1px solid var(--yqh_line);
+  background: rgba(34, 34, 37, 0.5);
+}
+
+.yqh_api_method {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--yqh_gold);
+  border: 1px solid var(--yqh_gold_soft);
+  padding: 3px 8px;
+}
+
+.yqh_api_url {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  color: var(--yqh_ivory);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.yqh_api_url:hover,
+.yqh_api_url:focus-visible {
+  color: var(--yqh_gold);
+  border-bottom-color: var(--yqh_gold_soft);
+  outline: none;
+}
+
+.yqh_api_hint {
+  font-size: 11px;
+  color: var(--yqh_ivory_faint);
+}
+
+/* 对话区 */
+.yqh_chat {
+  margin-top: 38px;
+  border: 1px solid var(--yqh_line);
+  background: rgba(28, 28, 31, 0.72);
+  animation: yqh_fade_up 0.9s 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.yqh_chat_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--yqh_line);
+}
+
+.yqh_chat_title {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+}
+
+.yqh_chat_meta {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--yqh_ivory_faint);
+  text-align: right;
+}
+
+.yqh_chat_tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yqh_provider_label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--yqh_ivory_faint);
+}
+
+.yqh_provider_select {
+  padding: 5px 26px 5px 10px;
+  background-color: rgba(20, 20, 22, 0.9);
+  border: 1px solid var(--yqh_line);
+  border-radius: 0;
+  color: var(--yqh_gold);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.yqh_provider_select:hover,
+.yqh_provider_select:focus-visible {
+  border-color: var(--yqh_gold_soft);
+}
+
+.yqh_provider_select option {
+  background: #1b1b1e;
+  color: var(--yqh_ivory);
+}
+
+.yqh_chat_body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 260px;
+  max-height: 54vh;
+  padding: 22px 20px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.yqh_chat_body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.yqh_chat_body::-webkit-scrollbar-thumb {
+  background: rgba(200, 168, 107, 0.28);
+}
+
+.yqh_msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  animation: yqh_fade_up 0.4s ease both;
+}
+
+.yqh_msg_user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.yqh_msg_assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.yqh_bubble {
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.yqh_msg_user .yqh_bubble {
+  background: linear-gradient(135deg, rgba(92, 31, 39, 0.85), rgba(70, 24, 30, 0.9));
+  border: 1px solid rgba(200, 168, 107, 0.26);
+  color: var(--yqh_ivory);
+}
+
+.yqh_msg_assistant .yqh_bubble {
+  background: rgba(40, 40, 44, 0.92);
+  border: 1px solid var(--yqh_line);
+  border-left: 2px solid var(--yqh_gold_soft);
+  color: rgba(242, 239, 230, 0.9);
+}
+
+.yqh_msg_error .yqh_bubble {
+  color: #e6b3b9;
+  border-left-color: #b8566a;
+}
+
+.yqh_msg_meta {
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--yqh_ivory_faint);
+}
+
+/* 思考中 */
+.yqh_thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--yqh_ivory_dim);
+}
+
+.yqh_thinking_text {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.yqh_dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.yqh_dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--yqh_gold);
+  animation: yqh_bounce 1.1s infinite ease-in-out;
+}
+
+.yqh_dots span:nth-child(2) { animation-delay: 0.16s; }
+.yqh_dots span:nth-child(3) { animation-delay: 0.32s; }
+
+/* 输入区 */
+.yqh_input_bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--yqh_line);
+}
+
+.yqh_input {
+  flex: 1;
+  min-height: 52px;
+  max-height: 140px;
+  padding: 12px 14px;
+  resize: vertical;
+  background: rgba(20, 20, 22, 0.85);
+  border: 1px solid var(--yqh_line);
+  color: var(--yqh_ivory);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.yqh_input::placeholder {
+  color: rgba(242, 239, 230, 0.28);
+}
+
+.yqh_input:focus {
+  border-color: var(--yqh_gold_soft);
+}
+
+.yqh_send {
+  flex: none;
+  padding: 0 22px;
+  height: 46px;
+  background: transparent;
+  border: 1px solid var(--yqh_gold_soft);
+  color: var(--yqh_gold);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+}
+
+.yqh_send:hover:not(:disabled),
+.yqh_send:focus-visible:not(:disabled) {
+  background: var(--yqh_gold);
+  color: #1b1b1e;
+  outline: none;
+}
+
+.yqh_send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.yqh_chat_tip {
+  padding: 0 20px 16px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--yqh_ivory_faint);
+}
+
+/* 底部 */
+.yqh_footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--yqh_line);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--yqh_ivory_faint);
+}
+
+@keyframes yqh_fade_up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes yqh_bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .yqh_page {
+    padding: 28px 20px 20px;
+  }
+
+  .yqh_main {
+    padding: 28px 0 22px;
+  }
+
+  .yqh_api_box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .yqh_chat_head {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .yqh_chat_tools {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .yqh_chat_body {
+    max-height: 48vh;
+    padding: 18px 14px;
+  }
+
+  .yqh_msg {
+    max-width: 92%;
+  }
+
+  .yqh_input_bar {
+    padding: 12px 14px 14px;
+  }
+
+  .yqh_send {
+    padding: 0 16px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .yqh_hero > *,
+  .yqh_chat {
+    opacity: 1;
+  }
+}

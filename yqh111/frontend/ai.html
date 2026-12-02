@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- 姓名：于清华 | 学号：24002120419 | 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中华美食街 · 在线客服</title>
+  <link rel="stylesheet" href="./css/yqh_ai.css">
+</head>
+<body class="yqh_body">
+  <div class="yqh_grain" aria-hidden="true"></div>
+
+  <div class="yqh_page">
+    <header class="yqh_header">
+      <div class="yqh_brand">
+        <span class="yqh_brand_mark">YQH</span>
+        <span class="yqh_brand_text">Minimal Gallery</span>
+      </div>
+      <a class="yqh_back" href="./index.html">← 返回首页</a>
+    </header>
+
+    <main class="yqh_main">
+      <section class="yqh_hero">
+        <p class="yqh_eyebrow">Online Customer Service</p>
+        <h1 class="yqh_title">中华美食街 <em class="yqh_title_em">在线客服</em></h1>
+        <p class="yqh_desc">只回答营业时间、招牌菜、配送范围三类问题；其他问题会礼貌引导留言。客服人设提示词由后端强制注入，前端无法修改或删除。</p>
+
+        <div class="yqh_api_box">
+          <span class="yqh_api_method">POST</span>
+          <a class="yqh_api_url" id="yqh_api_url" href="/api/ai/chat" target="_blank" rel="noopener">/api/ai/chat</a>
+          <span class="yqh_api_hint">服务端注入 system 提示词 · 可切换服务商</span>
+        </div>
+      </section>
+
+      <section class="yqh_chat">
+        <div class="yqh_chat_head">
+          <h2 class="yqh_chat_title">对话窗口</h2>
+          <div class="yqh_chat_tools">
+            <label class="yqh_provider_label" for="yqh_provider_select">服务商</label>
+            <select class="yqh_provider_select" id="yqh_provider_select">
+              <option value="siliconflow">硅基流动</option>
+              <option value="qiniu">七牛</option>
+            </select>
+            <span class="yqh_chat_meta" id="yqh_chat_meta">在线客服</span>
+          </div>
+        </div>
+
+        <div class="yqh_chat_body" id="yqh_chat_body">
+          <div class="yqh_msg yqh_msg_assistant">
+            <div class="yqh_bubble">
+              您好，我是中华美食街的客服“小味”。可以咨询营业时间、招牌菜、配送范围三类问题；其他问题我会礼貌引导您留言。
+            </div>
+          </div>
+        </div>
+
+        <form class="yqh_input_bar" id="yqh_chat_form">
+          <textarea class="yqh_input" id="yqh_chat_input" rows="2" maxlength="1000"
+            placeholder="例如：你们几点营业？有什么招牌菜？能配送到哪里？"></textarea>
+          <button class="yqh_send" id="yqh_send_btn" type="submit">发送</button>
+        </form>
+        <p class="yqh_chat_tip" id="yqh_chat_tip">只回答营业时间、招牌菜、配送范围；其他问题将提示您留言并留下联系方式</p>
+      </section>
+    </main>
+
+    <footer class="yqh_footer">
+      <span>于清华</span>
+      <span>24002120419</span>
+    </footer>
+  </div>
+
+  <script src="./js/yqh_ai.js"></script>
+</body>
+</html>

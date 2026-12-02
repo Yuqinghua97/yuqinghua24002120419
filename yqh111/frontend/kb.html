@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- 姓名：于清华 | 学号：24002120419 | 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库问答 | 中华美食街</title>
+  <link rel="stylesheet" href="./css/yqh_ai.css">
+  <link rel="stylesheet" href="./css/yqh_kb.css">
+</head>
+<body class="yqh_body">
+  <div class="yqh_grain" aria-hidden="true"></div>
+
+  <div class="yqh_page">
+    <header class="yqh_header">
+      <div class="yqh_brand">
+        <span class="yqh_brand_mark">YQH</span>
+        <span class="yqh_brand_text">Minimal Gallery</span>
+      </div>
+      <a class="yqh_back" href="./index.html">← 返回首页</a>
+    </header>
+
+    <main class="yqh_main">
+      <section class="yqh_hero">
+        <p class="yqh_eyebrow">Knowledge Base · RAG</p>
+        <h1 class="yqh_title">知识库 <em class="yqh_title_em">问答</em></h1>
+        <p class="yqh_desc">上传中华美食街的资料文件，服务端解析切片入库；提问时先检索相关片段，再把片段与问题一起交给大模型回答。发送给模型与模型返回的数据会完整输出到后端控制台。</p>
+
+        <div class="yqh_api_list">
+          <div class="yqh_api_row">
+            <span class="yqh_api_method">POST</span>
+            <span class="yqh_api_url">/api/kb/upload</span>
+            <span class="yqh_api_hint">上传并解析文件（form-data：file）</span>
+          </div>
+          <div class="yqh_api_row">
+            <span class="yqh_api_method">GET</span>
+            <a class="yqh_api_url" href="/api/kb/files" target="_blank" rel="noopener">/api/kb/files</a>
+            <span class="yqh_api_hint">知识库文件列表</span>
+          </div>
+          <div class="yqh_api_row">
+            <span class="yqh_api_method">POST</span>
+            <span class="yqh_api_url">/api/kb/chat</span>
+            <span class="yqh_api_hint">基于知识库片段问答</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="yqh_panel">
+        <div class="yqh_panel_head">
+          <h2 class="yqh_chat_title">知识库文件</h2>
+          <span class="yqh_chat_meta" id="yqh_kb_count">加载中…</span>
+        </div>
+
+        <form class="yqh_upload_row" id="yqh_upload_form">
+          <input type="file" id="yqh_file_input" class="yqh_file_input"
+            accept=".txt,.md,.doc,.docx,.pdf,.ppt,.pptx" hidden>
+          <label class="yqh_file_label" for="yqh_file_input">选择文件</label>
+          <span class="yqh_file_name" id="yqh_file_name">未选择文件</span>
+          <button class="yqh_send" id="yqh_upload_btn" type="submit">上传并解析</button>
+        </form>
+        <p class="yqh_upload_tip">支持 txt / md / doc / docx / pdf / ppt / pptx，单个文件不超过 20MB；上传后自动解析并切片入库。</p>
+        <p class="yqh_upload_status" id="yqh_upload_status"></p>
+
+        <div class="yqh_file_list" id="yqh_file_list">
+          <p class="yqh_file_empty">正在读取知识库文件…</p>
+        </div>
+      </section>
+
+      <section class="yqh_chat">
+        <div class="yqh_chat_head">
+          <h2 class="yqh_chat_title">基于知识库的问答</h2>
+          <div class="yqh_chat_tools">
+            <label class="yqh_provider_label" for="yqh_provider_select">服务商</label>
+            <select class="yqh_provider_select" id="yqh_provider_select">
+              <option value="siliconflow">硅基流动</option>
+              <option value="qiniu">七牛</option>
+            </select>
+            <span class="yqh_chat_meta" id="yqh_chat_meta">知识库客服</span>
+          </div>
+        </div>
+
+        <div class="yqh_chat_body" id="yqh_chat_body">
+          <div class="yqh_msg yqh_msg_assistant">
+            <div class="yqh_bubble">
+              您好，我是中华美食街的知识库客服。上传资料后，可以问我营业时间、招牌菜、配送范围等问题，我会依据知识库片段回答。
+            </div>
+          </div>
+        </div>
+
+        <form class="yqh_input_bar" id="yqh_chat_form">
+          <textarea class="yqh_input" id="yqh_chat_input" rows="2" maxlength="500"
+            placeholder="例如：招牌菜有哪些？营业时间到几点？配送范围多大？"></textarea>
+          <button class="yqh_send" id="yqh_send_btn" type="submit">发送</button>
+        </form>
+        <p class="yqh_chat_tip">回答仅依据已上传的知识库片段；检索不到时会提示补充资料</p>
+      </section>
+    </main>
+
+    <footer class="yqh_footer">
+      <span>于清华</span>
+      <span>24002120419</span>
+    </footer>
+  </div>
+
+  <script src="./js/yqh_kb.js"></script>
+</body>
+</html>

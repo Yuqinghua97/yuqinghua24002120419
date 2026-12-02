@@ -1,0 +1,215 @@
+/*
+  姓名：于清华 | 学号：24002120419 | 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  知识库页面样式：接口列表、上传区、文件列表、引用来源
+*/
+.yqh_api_list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+  max-width: 720px;
+}
+
+.yqh_api_row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border: 1px solid var(--yqh_line);
+  background: rgba(34, 34, 37, 0.5);
+}
+
+.yqh_api_row .yqh_api_url {
+  font-size: 12px;
+}
+
+.yqh_api_row .yqh_api_hint {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--yqh_ivory_faint);
+}
+
+/* 面板 */
+.yqh_panel {
+  margin-top: 30px;
+  border: 1px solid var(--yqh_line);
+  background: rgba(28, 28, 31, 0.72);
+  animation: yqh_fade_up 0.9s 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.yqh_panel_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--yqh_line);
+}
+
+/* 上传 */
+.yqh_upload_row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 20px 10px;
+}
+
+.yqh_file_label {
+  padding: 10px 18px;
+  border: 1px solid var(--yqh_gold_soft);
+  color: var(--yqh_gold);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.yqh_file_label:hover {
+  background: var(--yqh_gold);
+  color: #1b1b1e;
+}
+
+.yqh_file_name {
+  flex: 1;
+  min-width: 160px;
+  font-size: 12px;
+  color: var(--yqh_ivory_dim);
+  word-break: break-all;
+}
+
+.yqh_upload_row .yqh_send {
+  height: 42px;
+}
+
+.yqh_upload_tip {
+  padding: 0 20px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--yqh_ivory_faint);
+}
+
+.yqh_upload_status {
+  padding: 4px 20px 0;
+  font-size: 12px;
+  color: var(--yqh_gold);
+  min-height: 18px;
+}
+
+.yqh_upload_status.yqh_status_error {
+  color: #e6b3b9;
+}
+
+/* 文件列表 */
+.yqh_file_list {
+  margin-top: 12px;
+  border-top: 1px solid var(--yqh_line);
+}
+
+.yqh_file_empty {
+  padding: 22px 20px;
+  font-size: 12px;
+  color: var(--yqh_ivory_faint);
+}
+
+.yqh_file_item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 74px 110px 120px 62px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--yqh_line);
+}
+
+.yqh_file_item:last-child {
+  border-bottom: none;
+}
+
+.yqh_file_title {
+  font-size: 13px;
+  color: var(--yqh_ivory);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yqh_file_ext {
+  justify-self: start;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--yqh_gold);
+  border: 1px solid var(--yqh_gold_soft);
+  padding: 2px 7px;
+  text-transform: uppercase;
+}
+
+.yqh_file_meta {
+  font-size: 11px;
+  color: var(--yqh_ivory_faint);
+}
+
+.yqh_file_del {
+  justify-self: end;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid rgba(184, 86, 106, 0.55);
+  color: #d99aa5;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.yqh_file_del:hover {
+  background: rgba(92, 31, 39, 0.75);
+  color: #f2e6e8;
+}
+
+/* 引用来源 */
+.yqh_src {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.yqh_src_item {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--yqh_gold);
+  border: 1px solid rgba(200, 168, 107, 0.35);
+  padding: 2px 8px;
+}
+
+@media (max-width: 760px) {
+  .yqh_api_row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .yqh_api_row .yqh_api_hint {
+    margin-left: 0;
+  }
+
+  .yqh_upload_row {
+    padding: 16px 14px 8px;
+  }
+
+  .yqh_upload_tip,
+  .yqh_upload_status {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .yqh_file_item {
+    grid-template-columns: minmax(0, 1fr) 62px 58px;
+    row-gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .yqh_file_size,
+  .yqh_file_time {
+    display: none;
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="京选商品详情与真实用户评价。">
+  <meta name="theme-color" content="#222427">
+  <title>商品详情 · 京选</title>
+  <link rel="stylesheet" href="assets/css/yqh_style.css">
+</head>
+<body>
+  <div id="yqh_toast" class="yqh_toast" role="status" aria-live="polite"></div>
+
+  <header class="yqh_header">
+    <div class="yqh_header-inner">
+      <a class="yqh_brand" href="index.html" aria-label="京选首页">
+        <span class="yqh_brand-mark">京</span>
+        <span class="yqh_brand-text">京选<em>JINGXUAN SELECT</em></span>
+      </a>
+      <nav class="yqh_nav" aria-label="主导航">
+        <a class="yqh_nav-link" href="index.html">首页</a>
+        <a class="yqh_nav-link" href="orders.html">订单中心</a>
+      </nav>
+      <p class="yqh_header-note">高级网页设计 · 课程作业</p>
+    </div>
+  </header>
+
+  <main class="yqh_main">
+    <div class="yqh_container">
+      <nav class="yqh_breadcrumb" id="yqh_breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span class="yqh_sep">/</span>商品详情
+      </nav>
+
+      <div id="yqh_detail">
+        <div class="yqh_state">正在加载商品详情…</div>
+      </div>
+
+      <section id="yqh_reviews" class="yqh_reviews" hidden></section>
+    </div>
+  </main>
+
+  <footer class="yqh_footer">
+    <div class="yqh_container yqh_footer-inner">
+      <div>
+        <p class="yqh_footer-brand">京选 · JINGXUAN SELECT</p>
+        <p class="yqh_footer-note">数据来自 Supabase（products / orders / reviews），仅用于课程演示。</p>
+      </div>
+      <div class="yqh_footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="orders.html">订单中心</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/yqh_common.js"></script>
+  <script src="assets/js/yqh_product.js"></script>
+</body>
+</html>

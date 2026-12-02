@@ -1,0 +1,30 @@
+/*
+  姓名：于清华 | 学号：24002120419 | 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  语音识别页面补充样式：音频预览播放器
+*/
+.yqh_audio_preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 34px 24px;
+}
+
+.yqh_audio_mark {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--yqh_gold);
+}
+
+.yqh_audio_player {
+  width: min(520px, 92%);
+  height: 40px;
+  filter: invert(0.9) grayscale(1);
+}
+
+@media (max-width: 640px) {
+  .yqh_audio_preview {
+    padding: 24px 14px;
+  }
+}
