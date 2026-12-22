@@ -330,10 +330,9 @@
       position: relative;
       padding: 32px;
       overflow: hidden;
-      color: #f3eee6;
-      background:
-        radial-gradient(90% 70% at 88% 0%, rgba(201, 169, 110, 0.18), transparent 60%),
-        linear-gradient(160deg, #221d17 0%, #14120f 60%, #0e0c0a 100%);
+      color: var(--ink);
+      background: rgba(255, 253, 248, 0.78);
+      border: 1px solid var(--line);
       border-radius: 6px;
       box-shadow: var(--shadow);
     }
@@ -343,11 +342,10 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 22px;
-      margin-bottom: 22px;
     }
     .showcase-kicker {
       margin: 0 0 10px;
-      color: #c9a96e;
+      color: var(--coral-dark);
       font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
@@ -355,14 +353,14 @@
     }
     .showcase-title {
       margin: 0 0 10px;
-      color: #f3eee6;
+      color: var(--ink);
       font-size: clamp(1.55rem, 3vw, 2.2rem);
       font-weight: 500;
     }
     .showcase-desc {
       max-width: 560px;
       margin: 0;
-      color: #9c9488;
+      color: var(--muted);
       font-family: "Microsoft YaHei", sans-serif;
       font-size: 0.88rem;
       line-height: 1.75;
@@ -375,9 +373,9 @@
     }
     .showcase-tags span {
       padding: 4px 11px;
-      color: #c9a96e;
-      background: rgba(201, 169, 110, 0.08);
-      border: 1px solid rgba(201, 169, 110, 0.35);
+      color: var(--coral-dark);
+      background: #f4ddd4;
+      border: 1px solid #e8c9bd;
       border-radius: 999px;
       font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif;
       font-size: 0.72rem;
@@ -393,42 +391,35 @@
       align-items: center;
       gap: 8px;
       padding: 11px 18px;
-      color: #1a1712;
-      background: #c9a96e;
-      border: 1px solid #c9a96e;
+      color: var(--surface);
+      background: var(--ink);
+      border: 1px solid var(--ink);
       border-radius: 4px;
       font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif;
       font-size: 0.8rem;
       font-weight: 700;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .showcase-btn:hover {
+      background: var(--coral-dark);
+      border-color: var(--coral-dark);
       transform: translateY(-2px);
-      opacity: 0.9;
     }
     .showcase-btn--ghost {
-      color: #c9a96e;
+      color: var(--coral-dark);
       background: transparent;
+      border-color: var(--coral);
     }
-    .showcase-frame-wrap {
-      margin-top: 4px;
-      overflow: hidden;
-      background: #0c0b0a;
-      border: 1px solid rgba(201, 169, 110, 0.25);
-      border-radius: 8px;
-    }
-    .showcase-frame {
-      display: block;
-      width: 100%;
-      height: 660px;
-      border: 0;
-      background: #0c0b0a;
+    .showcase-btn--ghost:hover {
+      background: rgba(226, 104, 79, 0.08);
     }
     .showcase-hint {
-      margin: 12px 0 0;
-      color: rgba(156, 148, 136, 0.85);
+      margin: 18px 0 0;
+      padding-top: 16px;
+      color: var(--muted);
+      border-top: 1px dashed var(--line);
       font-family: "Microsoft YaHei", sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       letter-spacing: 0.04em;
     }
     footer {
@@ -476,9 +467,6 @@
       .showcase-board {
         padding: 22px 16px;
       }
-      .showcase-frame {
-        height: 520px;
-      }
     }
   </style>
 </head>
@@ -512,7 +500,7 @@
     <section class="page-shell catalog" id="catalog">
       <div class="section-heading">
         <h2>课堂目录</h2>
-        <p>共收录 12 个页面 / 持续更新中</p>
+        <p>共收录 20 个页面 / 持续更新中</p>
       </div>
       <div class="module-grid">
         <article class="module">
@@ -573,6 +561,62 @@
         </article>
         <article class="module">
           <div>
+            <span class="module-icon" aria-hidden="true">⇅</span>
+            <h3>事件流：冒泡与捕获</h3>
+            <p>观察事件从捕获到冒泡的完整路径，对比两种监听顺序的输出差异。</p>
+          </div>
+          <a class="module-link" href="../../../event005.html">进入事件练习</a>
+        </article>
+        <article class="module">
+          <div>
+            <span class="module-icon" aria-hidden="true">◉</span>
+            <h3>函数应用 · 抓小球</h3>
+            <p>通过抓小球游戏综合练习函数的三种方法应用与调用时机。</p>
+          </div>
+          <a class="module-link" href="../../../function_apply.html">进入游戏练习</a>
+        </article>
+        <article class="module">
+          <div>
+            <span class="module-icon" aria-hidden="true">{ƒ}</span>
+            <h3>内置对象</h3>
+            <p>Math、Date、Array 等内置对象的常用方法练习，按 F12 在控制台查看输出。</p>
+          </div>
+          <a class="module-link" href="../../../JS_obj_fun005.html">进入对象练习</a>
+        </article>
+        <article class="module">
+          <div>
+            <span class="module-icon" aria-hidden="true">▥</span>
+            <h3>Swiper 课堂任务</h3>
+            <p>补全 JS 初始化代码，唤醒大国重器光影展的四个轮播与六种切换效果。</p>
+          </div>
+          <a class="module-link" href="./swiper-task.html">进入轮播任务</a>
+        </article>
+        <article class="module">
+          <div>
+            <span class="module-icon" aria-hidden="true">▦</span>
+            <h3>下导航 · 字体图标</h3>
+            <p>用 iconfont 字体图标搭建移动端底部 Tab 导航，练习选中态切换。</p>
+          </div>
+          <a class="module-link" href="../../../../iconfont-3.html">进入下导航练习</a>
+        </article>
+        <article class="module">
+          <div>
+            <span class="module-icon" aria-hidden="true">◈</span>
+            <h3>下导航 · SVG 图标</h3>
+            <p>同一套底部导航改用 SVG symbol 实现，对比两种图标方案的差异。</p>
+          </div>
+          <a class="module-link" href="../../../../iconfont-4.html">进入下导航练习</a>
+        </article>
+        <article class="module">
+          <div>
+            <span class="module-icon" aria-hidden="true">▤</span>
+            <h3>新闻选项卡</h3>
+            <p>点击栏目切换对应新闻列表，练习选项卡的选中态管理与内容联动。</p>
+          </div>
+          <a class="module-link" href="../../../../tab-news.html">进入选项卡练习</a>
+        </article>
+        <article class="module">
+          <div>
             <span class="module-icon" aria-hidden="true">↔</span>
             <h3>Flex 布局复习（目录副本）</h3>
             <p>查看 24002120419+于清华 文件夹中的 Flex 复习页面。</p>
@@ -602,6 +646,14 @@
             <p>打开 24002120419+于清华 文件夹中的课堂实践目录。</p>
           </div>
           <a class="module-link" href="./24002120419+于清华/index.html">打开副本页面</a>
+        </article>
+        <article class="module">
+          <div>
+            <span class="module-icon" aria-hidden="true">诗</span>
+            <h3>诗词图集（目录副本）</h3>
+            <p>诗中画 · 上图下文的诗词展示页面，位于目录副本文件夹中。</p>
+          </div>
+          <a class="module-link" href="./24002120419+于清华/poem-gallery.html">打开副本页面</a>
         </article>
         <article class="module">
           <div>
@@ -635,10 +687,7 @@
             <a class="showcase-btn showcase-btn--ghost" href="../../../../mobile-sensor.html" target="_blank" rel="noopener">摇一摇示例</a>
           </div>
         </div>
-        <div class="showcase-frame-wrap">
-          <iframe class="showcase-frame" src="../../../../index.html" title="图标艺术档案 · 综合实践站首页预览" loading="lazy"></iframe>
-        </div>
-        <p class="showcase-hint">上方为项目首页的实时预览，可直接在预览框内滚动浏览；如果预览没有正常显示，请点击「打开项目首页」在新窗口查看。</p>
+        <p class="showcase-hint">点击「打开项目首页」即可进入完整站点，浏览图标库、Swiper 轮播、移动端手势、双指缩放、摇一摇传感器与 AI 应用测试共 7 个模块。</p>
       </div>
     </section>
     <section class="page-shell flex-lab" id="flex-review">
